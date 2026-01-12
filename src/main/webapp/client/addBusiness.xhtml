@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <f:view>
+            <h:form enctype="multipart/form-data">
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="Title:" for="title" />
+                    <h:inputText id="title" value="#{clientBean.busi.title}" title="Title" />
+                    
+                    <h:outputLabel value="Thumbnail:" for="thumbnail" />
+                    <h:inputFile value="#{clientBean.file}" />
+                    
+                    <h:outputLabel value="Description:" for="description" />
+                    <h:inputText id="description" value="#{clientBean.busi.description}" title="Description" />
+                    
+         
+                    
+                    <h:outputLabel value="Regdate:" for="regdate" />
+                        <h:inputText id="regdate"
+                                     value="#{clientBean.busi.regdate}"
+                                     title="Regdate"
+                                     type="date">
+                        <f:convertDateTime pattern="yyyy-MM-dd" />
+                    </h:inputText>
+                    
+                    <h:outputLabel value="Contactno:" for="contactno" />
+                    <h:inputText id="contactno" value="#{clientBean.busi.contactno}" title="Contactno" />
+                    <h:outputLabel value="Email:" for="email" />
+                    <h:inputText id="email" value="#{clientBean.busi.email}" title="Email" />
+                    <h:outputLabel value="Website:" for="website" />
+                    <h:inputText id="website" value="#{clientBean.busi.website}" title="Website" />
+                    <h:outputLabel value="Address:" for="address" />
+                    <h:inputText id="address" value="#{clientBean.busi.address}" title="Address" />
+                    <h:outputLabel value="Subcategory:" for="subcat" />
+                    <h:selectOneMenu id="subcat" value="#{clientBean.subid}" title="Subcat" >
+                        <f:selectItems value="#{clientBean.subcategoryList}" var="s" itemLabel="#{s.subcatname}" itemValue="#{s.subcatid}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="City:" for="city" />
+                    <h:selectOneMenu id="city" value="#{clientBean.ctid}" title="City" >                        
+                        <f:selectItems value="#{clientBean.cityList}" var="c" itemLabel="#{c.cityname}" itemValue="#{c.cityid}"/>
+                    </h:selectOneMenu>
+                    
+                    <h:commandButton value="Add Business Details" action="#{clientBean.save()}"/>
+                </h:panelGrid>
+            </h:form>
+        </f:view>
+        <h1>Welcome,#{userSession.username}</h1>
+    </h:body>
+</html>

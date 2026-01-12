@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+                      "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>BizzVelocity | Register</title>
+
+    <style>
+       
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            height: 100vh;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .register-card {
+            background: #ffffff;
+            width: 700px;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .app-title {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            color: #0f766e;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 11px;
+            color: #6b7280;
+            margin-bottom: 14px;
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+        }
+
+        .field-group {
+            flex: 1;
+            margin-bottom: 10px;
+            margin-left: 20px;
+            padding: 5px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            color: #374151;
+            margin-bottom: 3px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            padding: 7px;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            font-size: 12px;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0f766e;
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 9px;
+            background: #0f766e;
+            color: #ffffff;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+
+        .register-btn:hover {
+            background: #115e59;
+        }
+
+        .messages {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #dc2626;
+            text-align: center;
+        }
+
+        .footer-text {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 10px;
+            color: #9ca3af;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <h:form id="registerForm">
+        <div class="register-card">
+            <div class="app-title">BizzVelocity</div>
+            <div class="subtitle">Create your business account</div>
+
+            <!-- Username + Password -->
+            <div class="row">
+                <div class="field-group">
+                    <h:outputLabel for="username" value="Username" />
+                    <h:inputText id="username" value="#{registerBean.username}"
+                                 validator="#{registerBean.validateUsername}" >
+                        <f:validateRegex pattern="^[A-Za-z].{2,}$" />
+                    </h:inputText>
+                    <h:message for="username" style="color: red"/>
+                </div>
+
+                <div class="field-group">
+                    <h:outputLabel for="password" value="Password" />
+                    <h:inputSecret id="password" value="#{registerBean.password}"
+                                   validator="#{registerBean.validatePassword}" />
+                    <h:message for="password" style="color: red"/>
+                </div>
+            </div>
+
+            <!-- Email + Contact -->
+            <div class="row">
+                <div class="field-group">
+                    <h:outputLabel for="email" value="Email" />
+                    <h:inputText id="email" value="#{registerBean.email}"
+                                 validator="#{registerBean.validateEmail}" />
+                    <h:message for="email" style="color: red"/>
+                </div> 
+                <div class="field-group">
+    <h:outputLabel for="country" value="Country" />
+
+    <h:selectOneMenu id="country"
+                     value="#{registerBean.selectedCountry}"
+                     required="true">
+        <f:selectItem itemLabel="-- Select Country --" itemValue="" />
+        <f:selectItem itemLabel="India (+91)" itemValue="IN" />
+        <f:selectItem itemLabel="United States (+1)" itemValue="US" />
+        <f:selectItem itemLabel="United Kingdom (+44)" itemValue="UK" />
+
+        <!-- FIX: This forces validator to re-run -->
+        <f:ajax event="change" render="contact contactMsg countryMsg" execute="@this"/>
+    </h:selectOneMenu>
+
+    <h:message id="countryMsg" for="country" style="color:red" />
+</div>
+
+<div class="field-group">
+    <h:outputLabel for="contact" value="Contact Number" />
+
+    <h:inputText id="contact"
+                 value="#{registerBean.contact}"
+                 required="true"
+                 validator="#{registerBean.validateContact}" />
+
+    <h:message id="contactMsg" for="contact" style="color:red" />
+</div>
+
+            </div>
+            
+
+            <!-- Gender + City -->
+            <div class="row">
+                <div class="field-group">
+                    <h:outputLabel for="gender" value="Gender" />
+                    <h:selectOneMenu id="gender" value="#{registerBean.gender}"
+                                     validator="#{registerBean.validateGender}">
+                        <f:selectItem itemLabel="Select" itemValue="" />
+                        <f:selectItem itemLabel="Male" itemValue="Male" />
+                        <f:selectItem itemLabel="Female" itemValue="Female" />
+                    </h:selectOneMenu>
+                    <h:message for="gender" style="color: red"/>
+                </div>
+
+                <div class="field-group">
+                    <h:outputLabel for="city" value="City" />
+                    <h:selectOneMenu id="city" value="#{registerBean.ctid}"
+                                     validator="#{registerBean.validateCity}">
+                        <f:selectItem itemLabel="Select City" itemValue="" />
+                        <f:selectItems value="#{registerBean.cityList}" var="c"
+                                       itemLabel="#{c.cityname}" itemValue="#{c.cityid}" />
+                    </h:selectOneMenu>
+                    <h:message for="city" style="color: red"/>
+                </div>
+            </div>
+
+            <!-- Bio (Full Row) -->
+            <div class="field-group">
+                <h:outputLabel for="bio" value="Bio" />
+                <h:inputText id="bio" value="#{registerBean.bio}"
+                             validator="#{registerBean.validateBio}" />
+                <h:message for="bio" style="color: red"/>
+            </div>
+
+            <h:commandButton value="Register"
+                             action="#{registerBean.register}"
+                             styleClass="register-btn" />
+
+            <h:messages styleClass="messages" />
+
+            <div class="footer-text">Trusted by growing businesses</div>
+        </div>
+        
+    </h:form>
+</h:body>
+</html>

@@ -1,0 +1,274 @@
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      class="no-js"
+      lang="zxx">
+
+
+<!-- Mirrored from htmldemo.net/jetapo/jetapo/index-4.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 14 Nov 2025 06:43:20 GMT -->
+
+
+<ui:include src="top-navbar.xhtml"/>
+
+<style>
+.user-row-wrapper {
+    width: 100%;
+}
+
+.user-container {
+    display: flex !important;
+    flex-wrap: nowrap !important;  
+    overflow-x: auto !important;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.single-service {
+    width: 250px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;  /* override theme margin */
+}
+
+
+
+</style>
+
+<body class="template-color-4">
+
+    <div id="main-wrapper" class="bg_image-hv4 section">
+
+
+
+        <!--Header section start-->
+        
+        <!--Header section end-->
+
+        <!--Header Mobile section start-->
+        <ui:include src="header.xhtml" />
+        <!--Header Mobile section end-->
+
+        <!-- Start Popup Menu -->
+        <div class="popup-mobile-manu popup-mobile-visiable">
+            <div class="inner">
+                <div class="mobileheader">
+                    <div class="logo">
+                        <a href="index.html">
+                            <img src="assets/images/logo-mobile.png" alt="Multipurpose"/>
+                        </a>
+                    </div>
+                    <a class="mobile-close" href="#"></a>
+                </div>
+                
+            </div>
+        </div>
+        <!-- End Popup Menu -->
+
+        <!-- Bottom Navbar Mobile Start -->
+        
+        <!-- Bottom Navbar Mobile End -->
+
+        <!-- Bottom Navbar Mobile Popup Start -->
+        
+        <!-- Bottom Navbar Mobile Popup End -->
+
+        <!--slider section start-->
+        <div class="hero-section section position-relative">
+            <!--Hero Item start-->
+            <div class="hero-item hero-item-four bg_image-v4">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-7">
+
+                            <!--Hero Content start-->
+                            <div class="hero-content-5 left">
+                                <h2 class="title">Welcome to our BizVelocity</h2>
+                                <p>Find a designers you’ll love with our global creative platform. BizVelocity is the best
+                                    place to find and hire talented designers to grow your business.</p>
+
+                                <a href="#" class="ht-btn normal-btn">Get Started</a>
+                                <a href="https://www.youtube.com/watch?v=9No-FiEInLA&amp;t=1s" class="play-btn venobox"
+                                    data-autoplay="true" data-vbtype="video"><i class="far fa-play-circle"></i> See Our
+                                    Job Network</a>
+
+                            </div>
+                            <!--Hero Content end-->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--Hero Item end-->
+        </div>
+        <!--slider section end-->
+
+        
+
+        <!-- Categories Section Start -->
+        <div class="categories-section section">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="cate-left-text">
+                            <h2 class="title">Find the next right jobs
+                                or internship for you</h2>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="categories-tag">
+                            <h4 class="title">Popular categories:</h4>
+                            <ul class="list-cat">
+                                
+                                <ui:repeat value="#{clientBean.allSubList}" var="s">
+                                    <li><a href="#">#{s.subcatname}</a></li>
+                                </ui:repeat>
+                            </ul>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Categories Section End -->
+
+        <!-- Job Post Section Start -->
+        <div class="job-post-section section bg-image-job-post">
+            <div class="container">
+                <div class="row">
+                    <div class="offset-lg-6 col-lg-6">
+                        <div class="job-post-content">
+                            <h3 class="title">Discover and connect
+                                with talented designers
+                                over the world</h3>
+                            <p><strong>BizzVelocity</strong> connects your business to an international community of designers
+                                who want nothing more than to help your business succeed.</p>
+                            
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Job Post Section End -->
+
+        
+
+        <!-- Testimonial Section Start -->
+        
+        <!-- Testimonial Section End -->
+
+        <!-- Service Section Start -->
+        <div class="service-section section pb-80 pb-lg-60 pb-md-40 pb-sm-25 pb-xs-15">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <!-- Section Title Start -->
+                        <div class="section-title-three mb-45 mb-xs-20">
+                            <h2>Here's why 10,000+ businesses <br/>
+                                have chosen BizzVelocity</h2>
+                        </div>
+                        <!-- Section Title End -->
+                    </div>
+                </div>
+                <h:form>
+                    <div class="user-row-wrapper">
+                        <div class="user-container">
+                            <div class="user-grid">
+                                <h1 class="section-title">All Users</h1>
+                            <ui:repeat value="#{clientBean.allUsers}" var="u">
+                                <h:panelGroup rendered="#{u.username ne 'admin'}">
+                                    <div class="user-card">
+
+                                        <div class="user-photo">
+                                            <img src="http://localhost:51038/final_Project/images/#{u.photo}" alt="#{u.username}" />
+                                        </div>
+
+                                        <div class="user-details">
+                                            <h3>
+                                                <h:commandLink value="#{u.username}"
+                                                               action="#{clientBean.loadOtherProfile(u.id)}"
+                                                               style="text-decoration:none; color:#222;" />
+                                            </h3>
+
+                                            <p><strong>ID:</strong> #{u.id}</p>
+                                            <p><strong>Email:</strong> #{u.email}</p>
+                                            <p><strong>Contact:</strong> #{u.contact}</p>
+                                            <p><strong>Gender:</strong> #{u.gender}</p>
+                                            <p><strong>Bio:</strong> #{u.bio}</p>
+                                            <p><strong>City:</strong> #{u.city.cityname}</p>
+                                        </div>
+
+                                    </div>
+                                </h:panelGroup>
+                            </ui:repeat>
+                        </div>
+                        </div>
+                    </div>
+                </h:form>
+            </div>
+        </div>
+        <!-- Service Section End -->
+
+        <div class="business-section">
+        <h1 class="section-title">Top Rated Businesses</h1>
+
+        <div class="business-grid">
+            <ui:repeat value="#{clientBean.top5}" var="b">
+                <div class="business-card">
+
+                    <img src="http://localhost:51038/final_Project/images/#{b.thumbnail}" height="400px" width="400px" />
+
+                    <h3>#{b.title}</h3>
+
+                    <p>#{b.description}</p>
+
+                    <div class="biz-owner">
+                        Owner: #{b.user.username}
+                    </div>
+
+                    <!-- Optional Stars -->
+                    <div class="stars">
+                        ★ ★ ★ ★ ★
+                    </div>
+
+                </div>
+            </ui:repeat>
+        </div>
+    </div>
+
+       
+
+      
+
+        <!-- Newsletter Section Start -->
+        
+        <!-- Newsletter Section End -->
+
+        <!--Footer section start-->
+        <ui:include src="footer.xhtml" />
+        <ui:include src="scritps.xhtml" />
+        <!--Footer section end-->
+
+        <!-- Modal Area Strat -->
+        
+        <!-- Modal Area End -->
+
+
+        <!-- Placed js at the end of the document so the pages load faster -->
+
+
+    </div>
+
+    <!-- Placed js at the end of the document so the pages load faster -->
+
+    <!-- All jquery file included here -->
+    
+
+
+
+</body>
+
+
+<!-- Mirrored from htmldemo.net/jetapo/jetapo/index-4.html by HTTrack Website Copier/3.x [XR&CO'2014], Fri, 14 Nov 2025 06:43:25 GMT -->
+</html>

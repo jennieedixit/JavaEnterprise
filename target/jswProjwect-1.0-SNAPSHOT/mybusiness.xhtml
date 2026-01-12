@@ -1,0 +1,290 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      class="no-js"
+      lang="zxx"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Product Details | Jetapo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css" />
+
+    <!-- Internal CSS (SAFE & CLEAN) -->
+    <style>
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f6f7fb;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-section {
+            background: linear-gradient(135deg, #4e73df, #224abe);
+            color: #fff;
+            padding: 60px 0;
+        }
+
+        .breadcrumb-section h1 {
+            font-weight: 600;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .product-card img {
+            border-radius: 14px;
+        }
+
+        .price {
+            margin: 15px 0;
+            font-size: 22px;
+        }
+
+        .price .old {
+            text-decoration: line-through;
+            color: #999;
+            margin-right: 10px;
+        }
+
+        
+        .price .new {
+            color: #e74c3c;
+            font-weight: 600;
+        }
+
+        .add-btn {
+            background: #4e73df;
+            color: #fff;
+            border-radius: 30px;
+            padding: 10px 30px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .add-btn:hover {
+            background: #2e59d9;
+            color: #fff;
+        }
+
+        .business-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    .btn-edit {
+        background: #22c55e;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .btn-delete {
+        background: #ef4444;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 13px;
+    }
+
+    .btn-edit:hover { background:#16a34a; }
+    .btn-delete:hover { background:#dc2626; }
+
+        /* Sidebar */
+        .category-box {
+            background: #f8f9fc;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .category-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .category-box li {
+            padding: 6px 0;
+            color: #555;
+        }
+
+        /* ================= BUSINESS GRID ================= */
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .business-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ================= BUSINESS CARD ================= */
+.business-card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.business-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* Image */
+.business-thumb img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Content */
+.business-content {
+    padding: 20px;
+}
+
+.business-title a {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.business-title a:hover {
+    color: #4e73df;
+}
+
+/* Description */
+.business-desc {
+    font-size: 14px;
+    color: #555;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+/* Meta */
+.business-meta {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 4px;
+}
+
+/* Actions */
+.business-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            background: #111;
+            color: #aaa;
+            padding: 25px 0;
+        }
+    </style>
+</head>
+     <ui:include src="top-navbar.xhtml" />
+
+<body>
+
+<div id="main-wrapper">
+
+    <!-- HEADER -->
+    <ui:include src="header.xhtml" />
+
+    <!-- BREADCRUMB -->
+    <div class="breadcrumb-section text-center">
+        <div class="container">
+            <h1>Business Profile</h1>
+            <p>Discover High-Quality Businesses</p>
+        </div>
+    </div>
+
+    <!-- PRODUCT DETAILS -->
+    <div class="container">
+                    <f:view>
+                            <h:form>
+                                <div class="business-grid">
+                                    <ui:repeat value="#{clientBean.businessList}" var="item">
+                                        <h:panelGroup layout="block" rendered="#{userSession.username eq item.user.username}">
+                                        <div class="business-card">
+
+                                            <div class="business-thumb">
+                                                <img src="http://localhost:51038/final_Project/images/#{item.thumbnail}" />
+                                            </div>
+
+                                            <div class="business-content">
+
+                                                <div class="business-title">
+                                                    <h:commandLink value="#{item.title}"
+                                                        style="text-decoration:none"
+                                                        action="#{clientBean.loadDetails(item.businessid)}"/>
+                                                </div>
+
+                                                <div class="business-desc">#{item.description}</div>
+
+                                                <div class="business-meta">📍 #{item.city.cityname}</div>
+                                                <div class="business-meta">📧 #{item.email}</div>
+                                                <div class="business-meta">📞 #{item.contactno}</div>
+                                                <div class="business-meta">🏷 #{item.subcat.subcatname}</div>
+                                                <div class="business-meta">👤 #{item.user.username}</div>
+
+                                                <div class="business-actions">
+                                                    <h:commandButton value="Update"
+                                                        action="#{clientBean.loadUpd(item.businessid)}"
+                                                        styleClass="btn-edit"/>
+
+                                                    <h:commandButton value="Delete"
+                                                        action="#{clientBean.deletebusiness(item.businessid)}"
+                                                        styleClass="btn-delete"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </h:panelGroup>
+                                </ui:repeat>
+                                </div>
+                        </h:form>
+                    </f:view>
+    </div>
+    
+    <!-- FOOTER -->
+    <ui:include src="footer.xhtml"/>
+</div>
+
+<!-- JS -->
+<ui:include src="scritps.xhtml" />
+
+</body>
+</html>

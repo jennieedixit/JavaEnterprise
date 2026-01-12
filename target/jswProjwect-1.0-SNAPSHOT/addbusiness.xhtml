@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="en">
+    <f:view>
+        <f:metadata>
+        <f:viewAction action="#{clientBean.prepareAdd}" />
+    </f:metadata>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f7fb;
+        }
+        .page-wrapper {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .business-card {
+            width: 100%;
+            max-width: 880px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 34px 36px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+        .business-card h2 {
+            margin-bottom: 30px;
+            font-size: 22px;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 28px;
+            row-gap: 22px;
+        }
+        .full-width { grid-column: span 2; }
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 11px 12px;
+            border-radius: 9px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+        }
+        .error {
+            font-size: 12px;
+            color: #dc2626;
+        }
+        .submit-row {
+            grid-column: span 2;
+            text-align: right;
+        }
+        .submit-btn {
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        @media (max-width: 768px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width, .submit-row { grid-column: span 1; }
+        }
+
+        footer {
+            margin-top: 80px;
+            background: #111;
+            color: #aaa;
+            padding: 25px 0;
+        }
+    </style>
+ <ui:include src="top-navbar.xhtml" />
+
+<body>
+
+    <!-- FIX: all includes must be inside body -->
+   
+    <ui:include src="header.xhtml" />
+    <ui:include src="top-section.xhtml" />
+
+    <div class="page-wrapper">
+        <div class="business-card" style="margin-top:-100px">
+
+            <h2>Add Business Details</h2>
+
+            <h:form enctype="multipart/form-data">
+
+                <div class="form-grid">
+
+                    <!-- TITLE -->
+                    <div class="form-group full-width">
+                        <label for="title">Title</label>
+                        <h:inputText id="title" value="#{clientBean.busi.title}" required="true">
+                            <f:validateLength minimum="10"/>
+                            <f:validateRegex pattern="^[A-Za-z].{2,}$" />
+                        </h:inputText>
+                        <h:message for="title" styleClass="error"/>
+                    </div>
+
+                    <!-- THUMBNAIL -->
+                    <div class="form-group full-width">
+                        <label for="thumb">Thumbnail</label>
+                        <h:inputFile id="thumb" value="#{clientBean.file}"
+                                     validator="#{clientBean.validateImage}"
+                                     required="true"/>
+                        <h:message for="thumb" styleClass="error"/>
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group full-width">
+                        <label for="desc">Description</label>
+                        <h:inputTextarea id="desc"
+                                         value="#{clientBean.busi.description}"
+                                         required="true">
+                            <f:validateLength minimum="10"/>
+                            <f:validateRegex pattern="^[A-Za-z].{2,}$" />
+                        </h:inputTextarea>
+                        <h:message for="desc" styleClass="error"/>
+                    </div>
+
+                    <!-- REGISTRATION DATE -->
+                    <div class="form-group">
+                        <label for="regdate">Registration Date</label>
+                        <h:inputText id="regdate" type="date"
+                                     value="#{clientBean.busi.regdate}"
+                                     required="true"
+                                     validator="#{clientBean.validateFutureDate}">
+                            <f:convertDateTime pattern="yyyy-MM-dd"/>
+                        </h:inputText>
+                        <h:message for="regdate" styleClass="error"/>
+                    </div>
+
+                    <!-- COUNTRY -->
+                   
+                    <!-- CONTACT -->
+                    <div class="form-group">
+    <label for="contact">Contact Number</label>
+
+    <div style="display:flex;align-items:center;gap:6px">
+        <span style="
+            padding:11px 12px;
+            background:#f3f4f6;
+            border:1px solid #d1d5db;
+            border-radius:9px;
+            font-size:14px;
+        ">+91</span>
+
+        <h:inputText id="contact"
+                     value="#{clientBean.busi.contactno}"
+                     required="true"
+                     maxlength="10"
+                     validator="#{clientBean.validateContact}"
+                     style="flex:1"/>
+    </div>
+
+    <h:message for="contact" styleClass="error"/>
+</div>
+
+
+                    <!-- EMAIL -->
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <h:inputText id="email"
+                                     value="#{clientBean.busi.email}"
+                                     required="true"
+                                     validator="#{clientBean.validateEmail}">
+                            <f:validateRegex pattern="^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"/>
+                        </h:inputText>
+                        <h:message for="email" styleClass="error"/>
+                    </div>
+
+                    <!-- WEBSITE -->
+                    <div class="form-group">
+                        <label for="website">Website</label>
+                        <h:inputText id="website"
+                                     value="#{clientBean.busi.website}"
+                                     required="true">
+                            <f:validateRegex pattern="^https:\/\/([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}.*$"/>
+                        </h:inputText>
+                        <h:message for="website" styleClass="error"/>
+                    </div>
+
+                    <!-- ADDRESS -->
+                    <div class="form-group full-width">
+                        <label for="address">Address</label>
+                        <h:inputText id="address"
+                                     value="#{clientBean.busi.address}"
+                                     required="true"/>
+                        <h:message for="address" styleClass="error"/>
+                    </div>
+
+                    <!-- SUBCATEGORY -->
+                    <div class="form-group">
+                        <label for="subcat">Subcategory</label>
+                        <h:selectOneMenu id="subcat"
+                                         value="#{clientBean.subid}"
+                                         required="true">
+                            <f:selectItem itemLabel="-- Select --" itemValue=""/>
+                            <f:selectItems value="#{clientBean.subcategoryList}"
+                                           var="s"
+                                           itemLabel="#{s.subcatname}"
+                                           itemValue="#{s.subcatid}"/>
+                        </h:selectOneMenu>
+                        <h:message for="subcat" styleClass="error"/>
+                    </div>
+
+                    <!-- CITY -->
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <h:selectOneMenu id="city"
+                                         value="#{clientBean.ctid}"
+                                         required="true">
+                            <f:selectItem itemLabel="-- Select --" itemValue=""/>
+                            <f:selectItems value="#{clientBean.cityList}"
+                                           var="c"
+                                           itemLabel="#{c.cityname}"
+                                           itemValue="#{c.cityid}"/>
+                        </h:selectOneMenu>
+                        <h:message for="city" styleClass="error"/>
+                    </div>
+
+                    <!-- SUBMIT BUTTON -->
+                    <div class="submit-row">
+                        <h:commandButton value="Add Business"
+                                         action="#{clientBean.save}"
+                                         styleClass="submit-btn"/>
+                    </div>
+
+                </div>
+            </h:form>
+
+        </div>
+    </div>
+
+    <ui:include src="footer.xhtml"/>
+    <ui:include src="scritps.xhtml"/>
+
+</body>
+ </f:view>
+</html>

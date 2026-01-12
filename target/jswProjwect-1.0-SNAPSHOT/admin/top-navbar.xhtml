@@ -1,0 +1,25 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+<nav class="top-navbar d-flex align-items-center justify-content-between">
+    <div class="d-flex align-items-center">
+        <button class="toggle-btn me-3" id="sidebarToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <span class="navbar-brand mb-0">Admin Dashboard</span>
+    </div>
+
+    <div class="dropdown">
+        <button class="btn btn-link text-decoration-none profile-dropdown" 
+                id="userDropdown" data-bs-toggle="dropdown">
+            <div class="profile-img">#{userSession.roles}</div>
+            <span class="text-dark">#{userSession.username}</span>
+            <i class="fas fa-chevron-down text-dark"></i>
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><i class="fas fa-sign-out-alt me-2"></i><h:form><h:commandButton value="Logout" action="#{authBean.logout()}" class="dropdown-item"/></h:form></li>
+        </ul>
+    </div>
+</nav>
+</ui:composition>

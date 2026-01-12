@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="en">
+
+<h:head>
+    <title>Post Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+    <style>
+        body {
+            background: #f4f6fa;
+            font-family: Arial, sans-serif;
+        }
+
+        .post-wrapper {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        /* ======== MAIN LAYOUT ======== */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        /* ========== POST CARD ========== */
+        .post-card {
+            background: #fff;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+        }
+
+        .post-image img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+        }
+
+        .post-body {
+            padding: 30px;
+        }
+
+        .post-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .post-meta {
+            display: flex;
+            gap: 18px;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .post-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #444;
+        }
+        .btn-save, .btn-unsave {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-right: 10px;
+        }
+
+        .btn-save {
+            background: #10b981;
+            color: #fff;
+        }
+
+        .btn-save:hover {
+            background: #0f766e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .btn-unsave {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .btn-unsave:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
+
+        .btn-save::before, .btn-unsave::before {
+            content: '💾';
+            font-size: 16px;
+        }
+
+        .btn-unsave::before {
+            content: '❌';
+        }
+
+
+        
+
+/* Empty heart (not liked) */
+
+
+/* ✅ Liked state */
+
+
+/* Red heart */
+
+
+
+        /* ========== COMMENT SECTION ========== */
+        .comment-section {
+            background: transparent;
+        }
+
+        .comment-heading {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #222;
+        }
+
+        .comment-add-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+        }
+
+        .comment-input {
+            width: 100%;
+            min-height: 90px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 14px;
+            resize: none;
+        }
+
+        .comment-btn {
+            margin-top: 12px;
+            background: #ef4444;
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+
+        .comment-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+            margin-bottom: 18px;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .comment-user {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .comment-text {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        /* ======== RESPONSIVE ======== */
+        @media (max-width: 900px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .like-btn {
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px;
+}
+
+.like-btn i {
+    font-size: 20px;
+    transition: color 0.3s, transform 0.2s;
+}
+
+/* Liked state - red heart */
+.like-btn i.liked {
+    color: red;
+    transform: scale(1.2);
+}
+
+/* Not liked state - white heart with red border */
+.like-btn i.not-liked {
+    color: white;
+    text-shadow: 0 0 0 #888; /* optional subtle outline */
+}
+
+
+        .like-count {
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        footer {
+            margin-top: 80px;
+            background: #111;
+            color: #aaa;
+            padding: 25px 0;
+        }
+    </style>
+</h:head>
+
+<ui:include src="top-navbar.xhtml"/>
+
+<h:body>
+
+<div id="main-wrapper">
+    <ui:include src="header.xhtml"/>
+
+    <div class="post-wrapper">
+
+        <div class="content-layout">
+
+            <!-- ✅ LEFT: POST DETAILS -->
+            <div class="post-card">
+
+                <div class="post-image">
+                    <img src="http://localhost:51038/final_Project/images/#{clientBean.post.thumbnail}" />
+                </div>
+
+                
+                <div class="post-body">
+                    <div class="post-title">#{clientBean.post.title}</div>
+
+                    <div class="post-meta">
+                        <span>👤 #{clientBean.post.user.username}</span>
+                        <span>🏷 #{clientBean.post.business.title}</span>
+                    </div>
+
+                    <div class="post-desc">
+                        #{clientBean.post.description}
+                    </div>
+                    <h:form style="margin-top: 10px;">
+                        <h:panelGroup rendered="#{!clientBean.hasLikedPost}">
+                        <h:commandButton value="Click To Like Here"
+                                         action="#{clientBean.addlike(clientBean.post.postid)}"
+                                         styleClass="btn-save" />
+                    </h:panelGroup>
+
+                        <h:panelGroup rendered="#{clientBean.hasLikedPost}">
+                        <h:commandButton value="Remove from Liked"
+                                         action="#{clientBean.delLike(clientBean.post.postid)}"
+                                         styleClass="btn-unsave" />
+                    </h:panelGroup>
+
+                        <h:outputText value="#{clientBean.likeCount} Likes" styleClass="save-badge"/>
+                </h:form>
+                </div>
+            </div>
+
+            <!-- ✅ RIGHT: COMMENTS -->
+            <h:form>
+                <div class="comment-section">
+
+                    <div class="comment-heading">Comments</div>
+
+                    <div class="comment-add-card">
+                        <h:inputTextarea class="comment-input"
+                                         value="#{clientBean.cmt.comments}" />
+
+                        <ui:repeat value="#{clientBean.allUsers}" var="u">
+                            <h:panelGroup rendered="#{u.username eq userSession.username}">
+                                <h:commandButton class="comment-btn"
+                                    value="Add Comment"
+                                    action="#{clientBean.addcmt(clientBean.post.postid,u.id)}"/>
+                                
+                            </h:panelGroup>
+                        </ui:repeat>
+                    </div>
+
+                    <ui:repeat value="#{clientBean.commentList}" var="c">
+                        <h:panelGroup rendered="#{c.post.postid eq clientBean.post.postid}">
+                        <div class="comment-card">
+                            <div class="comment-header">
+                                <div class="comment-user">#{c.user.username}</div>
+                                <div class="comment-time">#{c.datetime}</div>
+                                
+                            </div>
+                            <div class="comment-text">
+                                #{c.comments}
+                            </div>
+                            <h:panelGroup rendered="#{c.user.username eq userSession.username}">
+                                <h:commandButton class="comment-btn"
+                                    value="Delete Comment"
+                                    action="#{clientBean.deleteComm(c.commentid,c.post.postid)}"/>
+                            </h:panelGroup>
+                        </div>
+                       </h:panelGroup>     
+                    </ui:repeat>
+
+                </div>
+                
+            </h:form>
+
+            <button class="btn text-dark" style="border: 1px solid" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight"><h:outputText value="#{ClientBean.likeCount} Likes" /></button>
+                                    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+                                        <div class="offcanvas-header">
+                                            <h5 id="offcanvasRightLabel">Liked By</h5>
+                                            <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                                        </div>
+                                        <div class="offcanvas-body">
+                                            <ui:repeat value="#{clientBean.allPostLike}" var="l">
+                                                <h:panelGroup rendered="#{l.post.postid eq clientBean.post.postid}">
+                                                    <div class="row" style="flex-wrap: nowrap">
+                                                        <h:panelGroup>
+                                                            <h:graphicImage value="/images/#{l.user.photo}" style="height: 50px !important;width: 60px !important" class="img-fluid rounded-circle"/>
+                                                        </h:panelGroup>
+                                                        <h5 class="mt-2"><h:commandLink value="#{l.user.username.toUpperCase()}" class="text-dark" action="#{clientBean.loadOtherProfile(l.user.id)}" /></h5>
+                                                    </div>
+                                                </h:panelGroup>
+                                            </ui:repeat>
+                                        </div>
+                                    </div>
+        </div>
+    </div>
+
+    <ui:include src="footer.xhtml"/>
+</div>
+
+<ui:include src="scritps.xhtml"/>
+
+</h:body>
+</html>

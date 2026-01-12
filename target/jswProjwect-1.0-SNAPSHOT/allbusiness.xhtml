@@ -1,0 +1,298 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="en">
+
+<h:head>
+    <title>Business Listing</title>
+
+    <style>
+        body{
+            font-family:'Segoe UI', Arial, sans-serif;
+            background:#f5f6f8;
+            margin:0;
+        }
+
+        /* MAIN WRAPPER */
+        .container{
+            max-width:1200px;
+            margin:30px auto;
+            display:flex;
+            gap:26px;
+        }
+
+        /* FILTER SECTION */
+        .filter-sidebar{
+            width:260px;
+            display:flex;
+            flex-direction:column;
+            gap:18px;
+        }
+
+        .filter-box{
+            background:#f7efe3;
+            padding:18px;
+            border-radius:14px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.06);
+            
+        }
+
+        .filter-box h3{
+            font-size:16px;
+            margin-bottom:12px;
+            color:#111;
+            font-weight:700;
+        }
+
+        .filter-box select,
+        .filter-box button{
+            width:100%;
+            padding:10px 12px;
+            border-radius:8px;
+            border:1px solid #d6d6d6;
+            font-size:14px;
+            margin-bottom:10px;
+        }
+
+        .filter-box button{
+            background:#fff;
+            font-weight:600;
+            cursor:pointer;
+        }
+
+        /* GRID */
+        .business-grid{
+            flex:1;
+            display:grid;
+            grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+            gap:26px;
+        }
+
+        /* CARD */
+        .business-item{
+            background:#fff;
+            border-radius:16px;
+            overflow:hidden;
+            box-shadow:0 6px 18px rgba(0,0,0,0.08);
+            display:flex;
+            flex-direction:column;
+        }
+
+        .business-thumb img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+        }
+
+        .card-body{
+            padding:16px;
+        }
+
+        .business-title a{
+            font-size:18px;
+            font-weight:700;
+            color:#111;
+            text-decoration:none;
+        }
+
+        .business-desc{
+            font-size:14px;
+            color:#444;
+            margin:8px 0 12px;
+            line-height:1.5;
+        }
+
+        .badge{
+            display:inline-block;
+            background:#f3f3f3;
+            padding:4px 10px;
+            border-radius:8px;
+            font-size:12px;
+            font-weight:600;
+            margin-bottom:8px;
+        }
+
+        .business-meta{
+            font-size:13px;
+            margin-bottom:6px;
+        }
+
+        .btn-profile{
+            background:#e0f2fe;
+            padding:6px 12px;
+            border-radius:10px;
+            font-weight:600;
+            color:#2563eb;
+            text-decoration:none;
+            display:inline-block;
+        }
+
+        .btn-profile:hover{
+            background:#bae6fd;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:992px){
+            .container{
+                flex-direction:column;
+            }
+            .filter-sidebar{
+                width:100%;
+            }
+        }
+        /* DROPDOWN */
+.filter-select{
+    width:100%;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid #d6d6d6;
+    font-size:14px;
+    background:#ffffff;
+    cursor:pointer;
+    appearance:none;
+    background-image:
+        linear-gradient(45deg, transparent 50%, #555 50%),
+        linear-gradient(135deg, #555 50%, transparent 50%);
+    background-position:
+        calc(100% - 20px) calc(50% - 3px),
+        calc(100% - 14px) calc(50% - 3px);
+    background-size:6px 6px;
+    background-repeat:no-repeat;
+}
+
+/* SEARCH BUTTON */
+.filter-btn{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:10px;
+    border:none;
+    background:#ffffff;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    box-shadow:0 2px 6px rgba(0,0,0,0.08);
+    transition:all 0.25s ease;
+}
+
+.filter-btn:hover{
+    background:#f3f4f6;
+    transform:translateY(-1px);
+}
+
+footer{
+    background:#111 !important;
+    color:#aaa !important;
+    padding:30px 0;
+    margin-top:80px;
+}
+
+footer a{
+    color:#ccc !important;
+    text-decoration:none;
+}
+
+footer a:hover{
+    color:#fff !important;
+}
+
+/* Prevent container styles from affecting footer */
+footer .container{
+    max-width:1200px;
+    margin:0 auto;
+    display:block;
+}
+
+    </style>
+</h:head>
+
+<ui:include src="top-navbar.xhtml"/>
+
+<h:body>
+<div id="main-wrapper">
+
+    <ui:include src="header.xhtml"/>
+
+    <h:form>
+        <div class="container">
+
+            <!-- FILTER SIDEBAR -->
+            <div class="filter-sidebar">
+
+                <div class="filter-box">
+                    <h3>Search by City</h3>
+                    <h:selectOneMenu value="#{clientBean.ctid}" styleClass="filter-select">
+                        <f:selectItems value="#{clientBean.ctlist}" var="c"
+                                       itemLabel="#{c.cityname}" itemValue="#{c.cityid}" />
+                        </h:selectOneMenu>
+
+                    <h:commandButton value="Search"
+                                     action="#{clientBean.searchByCity}"
+                                     styleClass="filter-btn"/>
+                </div>
+
+                <div class="filter-box">
+                    <h3>Search by Subcategory</h3>
+                    <h:selectOneMenu value="#{clientBean.subid}" styleClass="filter-select">
+                        <f:selectItems value="#{clientBean.sublist}" var="s"
+                                       itemLabel="#{s.subcatname}" itemValue="#{s.subcatid}" />
+                    </h:selectOneMenu>
+                    <h:commandButton value="Search" action="#{clientBean.searchBySubcat}" class="btn btn-profile" styleClass="filter-btn" />
+                </div>
+
+                <div class="filter-box">
+                    <h:commandButton value="Reset"
+                                     action="#{clientBean.reset}"
+                                     style="background:#10b981;color:white" class="btn"/>
+                </div>
+
+            </div>
+
+            <!-- BUSINESS GRID -->
+            <div class="business-grid">
+                <ui:repeat value="#{clientBean.bslist}" var="item">
+                    <div class="business-item">
+
+                        <div class="business-thumb">
+                            <img src="http://localhost:51038/final_Project/images/#{item.thumbnail}" />
+                        </div>
+
+                        <div class="card-body" style="padding: 20px">
+
+                            <span class="badge" style="color: black;margin-top: 10px;padding: 10px">#{item.subcat.subcatname}</span>
+
+                            <div class="business-title">
+                                <h:commandLink value="#{item.title}"
+                                               action="#{clientBean.loadDetails(item.businessid)}" style="text-decoration: none"/>
+                            </div>
+
+                            <div class="business-desc">
+                                #{item.description}
+                            </div>
+
+                            <div class="business-meta">📍 #{item.city.cityname}</div>
+                            <div class="business-meta">📧 #{item.email}</div>
+                            <div class="business-meta">📞 #{item.contactno}</div>
+
+                            <div class="business-meta">
+                                👤
+                                <h:commandLink value="#{item.user.username}"
+                                               action="#{clientBean.loadOtherProfile(item.user.id)}"
+                                               styleClass="btn-profile" style="text-decoration: none" />
+                            </div>
+
+                        </div>
+                    </div>
+                </ui:repeat>
+            </div>
+
+        </div>
+    </h:form>
+
+    <ui:include src="footer.xhtml"/>
+</div>
+
+<ui:include src="scritps.xhtml"/>
+</h:body>
+</html>

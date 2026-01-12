@@ -1,0 +1,159 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+                xmlns:ui="jakarta.faces.facelets">
+
+    <style>
+        /* ===== Header Base ===== */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #ffffff;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 36px;
+        }
+
+        /* ===== Logo ===== */
+        .header-logo img {
+            height: 100px;
+            object-fit: contain;
+        }
+
+        /* ===== Navigation ===== */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 26px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: #374151;
+            padding: 6px 4px;
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0;
+            height: 2px;
+            background: #4f46e5;
+            border-radius: 2px;
+            transition: width 0.25s ease;
+        }
+
+        .main-nav a:hover {
+            color: #4f46e5;
+        }
+
+        .main-nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== User Box ===== */
+        .user-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f9fafb;
+            padding: 8px 14px;
+            border-radius: 999px;
+            box-shadow: inset 0 0 0 1px #e5e7eb;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .user-icon {
+            font-size: 16px;
+            color: #2563eb;
+        }
+
+        .username {
+            white-space: nowrap;
+        }
+
+        /* ===== Logout Button ===== */
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #ef4444;
+            color: #ef4444;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 991px) {
+            .main-nav {
+                display: none;
+            }
+        }
+    </style>
+
+    <header class="app-header">
+        <div class="header-inner">
+
+            <!-- Logo -->
+            <div class="header-logo">
+                <a href="home.jsf">
+                    <img src="assets/images/logo.jpeg" width="150px"  alt="Logo"/>
+                </a>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.jsf" style="font-size: 20px">Home</a></li>
+                    <li><a href="allbusiness.jsf" style="font-size: 20px">Businesses</a></li>
+                    <li><a href="myprofile.jsf" style="font-size: 20px">Profile</a></li>
+                    <li><a href="myposts.jsf" style="font-size: 20px">Posts</a></li>
+                    <li><a href="wishlist.jsf" style="font-size: 20px">Wishlist</a></li>
+                    <li><a href="likes.jsf" style="font-size: 20px">Likes</a></li>
+                </ul>
+            </nav>
+
+            <!-- User / Logout -->
+            <h:form>
+                <div class="user-box">
+                    <div class="user-info">
+                        <i class="lnr lnr-user user-icon"></i>
+                        <span class="username">#{userSession.username}</span>
+                    </div>
+                    <h:commandButton value="Logout"
+                                     action="#{authBean.logout}"
+                                     styleClass="logout-btn"/>
+                </div>
+            </h:form>
+
+        </div>
+    </header>
+
+</ui:composition>

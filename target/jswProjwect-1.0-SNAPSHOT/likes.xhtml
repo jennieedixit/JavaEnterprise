@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+<h:head>
+    <title>Liked Posts</title>
+
+    <style>
+        body {
+            background: #f5f7fa;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        /* Wrapper */
+        .wishlist-wrapper {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+            border: 1px solid #e5e7eb;
+        }
+
+        .wishlist-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #111827;
+            text-align: center;
+        }
+
+        /* === Liked Post Row === */
+        .liked-row {
+            display: flex;
+            gap: 18px;
+            padding: 16px;
+            border-radius: 14px;
+            align-items: center;
+            transition: 0.25s ease-in-out;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+            margin-bottom: 16px;
+        }
+
+        .liked-row:hover {
+            background: #f9fafb;
+            transform: translateY(-3px);
+        }
+
+        /* === Updated Classic, Broader  Wider Image === */
+        .liked-img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex-shrink: 0;
+            border: 1px solid #d1d5db;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.10);
+        }
+
+        /* Post Info */
+        .liked-info {
+            flex: 1;
+        }
+
+        .post-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .liked-by {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        /* Action button */
+        .btn-view {
+            background: #0f766e;
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.20s;
+            width: 200px;
+            margin-right: 70px;
+        }
+
+        .btn-view:hover {
+            background: #0d5f59;
+        }
+
+        /* Empty State */
+        .wishlist-empty {
+            text-align: center;
+            padding: 40px;
+            font-size: 16px;
+            color: #6b7280;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .liked-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .liked-img {
+                width: 100%;
+                height: 200px;
+            }
+
+            .btn-view {
+                width: 100%;
+                margin-top: 10px;
+            }
+        }
+        
+        footer {
+            margin-top: 80px;
+            background: #111;
+            color: #aaa;
+            padding: 25px 0;
+        }
+    </style>
+</h:head>
+
+<h:body class="template-color-1">
+
+    <!-- Top Navbar -->
+    <ui:include src="top-navbar.xhtml" />
+
+    <div id="main-wrapper">
+
+        <!-- Header -->
+        <ui:include src="header.xhtml" />
+
+        <!-- Breadcrumb Section -->
+        <ui:include src="top-section.xhtml" />
+
+        <!-- Wishlist Section -->
+        <div class="contact-section section bg_color--5 pb-120 pb-lg-100 pb-md-80 pb-sm-60 pb-xs-50">
+            <div class="container contact-wrapper">
+                <div class="row">
+                    <div class="col-lg-12">
+
+                        <f:view>
+                            <h:form>
+
+                                <div class="wishlist-wrapper">
+                                    <div class="wishlist-title">Liked Posts</div>
+
+                                    <ui:repeat value="#{clientBean.postLikeList}" var="item">
+                                        <h:panelGroup rendered="#{userSession.username eq item.user.username}">
+
+                                            <div class="liked-row">
+                                                <!-- Image -->
+                                                <img class="liked-img"
+                                                     src="http://localhost:51038/final_Project/images/#{item.post.thumbnail}" />
+
+                                                <!-- Info -->
+                                                <div class="liked-info">
+                                                    <div class="post-title">
+                                                        <h:outputText value="#{item.post.title}" />
+                                                    </div>
+
+                                                    <div class="liked-by">
+                                                        Liked by:
+                                                        <h:outputText value="#{item.user.username}" />
+                                                    </div>
+                                                </div>
+
+                                                <!-- View Button -->
+                                                <h:commandButton value="View"
+                                                                 action="#{clientBean.loadPostDetail(item.post.postid)}"
+                                                                 styleClass="btn-view" />
+                                            </div>
+
+                                        </h:panelGroup>
+                                    </ui:repeat>
+
+                                    <!-- Empty -->
+                                    <h:panelGroup rendered="#{empty clientBean.postLikeList}">
+                                        <div class="wishlist-empty">
+                                            ❤️ You haven't liked any posts yet!
+                                        </div>
+                                    </h:panelGroup>
+
+                                </div>
+
+                            </h:form>
+                        </f:view>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <ui:include src="footer.xhtml" />
+
+    </div>
+
+    <!-- Scripts -->
+    <ui:include src="scritps.xhtml" />
+
+</h:body>
+</html>

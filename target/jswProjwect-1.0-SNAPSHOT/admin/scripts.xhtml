@@ -1,0 +1,29 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:h="jakarta.faces.html"
+    xmlns:ui="jakarta.faces.facelets">
+                    
+<script>
+$(document).ready(function() {
+    $('#ordersTable').DataTable({
+        "pageLength": 5,
+        "lengthMenu": [[5, 10, 25, 50], [5, 10, 25, 50]],
+        "order": [[0, "desc"]],
+        "language": {
+            "search": "Search:",
+            "lengthMenu": "Show _MENU_ entries",
+            "info": "Showing _START_ to _END_ of _TOTAL_"
+        }
+    });
+});
+
+const sidebarToggle = document.getElementById('sidebarToggle');
+const sidebar = document.getElementById('sidebar');
+const mainContent = document.getElementById('mainContent');
+
+sidebarToggle.addEventListener('click', () => {
+    sidebar.classList.toggle('collapsed');
+    sidebar.classList.toggle('show');
+    mainContent.classList.toggle('expanded');
+});
+</script>
+</ui:composition>

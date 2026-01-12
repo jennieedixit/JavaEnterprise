@@ -1,0 +1,196 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      lang="zxx">
+
+<h:head>
+    <title>Add Post</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f4f6fa;
+            font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        }
+
+        .glass-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #d0d7e2;
+        }
+
+        input:focus, select:focus {
+            border-color: #6b35ff;
+            outline: none;
+            box-shadow: 0px 0px 0px 3px rgba(107, 53, 255, 0.2);
+        }
+
+        .submit-btn {
+            background: #6b35ff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #5427d6;
+        }
+
+        /* Perfectly aligned image */
+        .left-image-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        /* Error message styling */
+        .error-msg {
+            color: #d93025;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+    </style>
+</h:head>
+
+
+<ui:include src="top-navbar.xhtml" />
+
+<h:body>
+
+<div id="main-wrapper">
+
+    <ui:include src="header.xhtml" />
+    <ui:include src="top-section.xhtml" />
+
+    <div class="container mt-5 mb-5">
+
+        <div class="row g-4">
+
+            <!-- LEFT IMAGE -->
+            <div class="col-lg-4 col-md-12">
+                <div class="glass-card left-image-card">
+                    <img src="#{request.contextPath}/assets/images/logo.jpeg" />
+                </div>
+            </div>
+
+            <!-- RIGHT FORM -->
+            <div class="col-lg-8 col-md-12">
+                <div class="glass-card">
+
+                    <div class="page-title">Add Post Details</div>
+
+                    <f:view>
+                        <h:form enctype="multipart/form-data">
+
+                            <!-- TITLE -->
+                            <div class="mb-3">
+                                <label class="form-label" for="title">Title</label>
+
+                                <h:inputText id="title"
+                                             value="#{clientBean.post.title}"
+                                             required="true">
+                                    <f:validateLength minimum="5" />
+                                    <f:validateRegex pattern="^[A-Z].{2,}$" />
+                                </h:inputText>
+
+                                <h:message for="title" styleClass="error-msg" />
+                            </div>
+
+                            <!-- DESCRIPTION -->
+                            <div class="mb-3">
+                                <label class="form-label" for="description">Description</label>
+
+                                <h:inputText id="description"
+                                             value="#{clientBean.post.description}"
+                                             required="true">
+                                    <f:validateLength minimum="5" />
+                                     <f:validateRegex pattern="^[A-Z].{2,}$" />
+                                </h:inputText>
+
+                                <h:message for="description" styleClass="error-msg" />
+                            </div>
+
+                            <!-- THUMBNAIL -->
+                            <div class="mb-3">
+                                <label class="form-label" for="thumb">Thumbnail</label>
+
+                                <h:inputFile id="thumb" value="#{clientBean.file}"
+                                 validator="#{clientBean.validateImage}"
+                                 required="true"/>
+
+                                <h:message for="thumb" styleClass="error-msg" />
+                            </div>
+
+                            <!-- BUSINESS -->
+                            <label class="form-label" for="business">Business</label>
+                            <div class="mb-3">
+
+                                <h:selectOneMenu id="business"
+                                                 value="#{clientBean.bsid}"
+                                                 required="true"
+                                                 requiredMessage="Please select a business.">
+
+                                    <f:selectItem itemLabel="-- Select Business --" itemValue="" />
+                                    <f:selectItems value="#{clientBean.myBusinessList}"
+                                                   var="b"
+                                                   itemLabel="#{b.title}"
+                                                   itemValue="#{b.businessid}" />
+                                </h:selectOneMenu>
+
+                                <h:message for="business" styleClass="error-msg" />
+                            </div>
+
+                            <!-- SUBMIT BUTTON -->
+                            <h:commandButton value="Add Post"
+                                             action="#{clientBean.save1()}"
+                                             styleClass="submit-btn" />
+
+                        </h:form>
+                    </f:view>
+
+                    <p class="text-end mt-3">
+                        Welcome, <strong>#{userSession.username}</strong>
+                    </p>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <ui:include src="footer.xhtml" />
+
+</div>
+
+<ui:include src="scritps.xhtml" />
+
+</h:body>
+
+</html>

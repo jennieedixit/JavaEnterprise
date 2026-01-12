@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+
+<h:head>
+    <title>Buzz Velocity | Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 360px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .login-card h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #1e3c72;
+        }
+
+        .login-card p {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 10px;
+            background: #1e3c72;
+            border: none;
+            border-radius: 5px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: #16325c;
+        }
+
+        .bottom-links {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .bottom-links a {
+            color: #1e3c72;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .errors {
+            margin-top: 10px;
+            color: #d9534f;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+    <div class="login-card">
+        <h2>BizzVelocity</h2>
+        <p>Sign in to accelerate your business</p>
+
+        <h:form>
+
+            <div class="form-group">
+                <h:outputLabel for="username" value="Username"/>
+                <h:inputText id="username"
+                             value="#{authBean.username}"
+                             required="true"
+                             requiredMessage="Username is required" />
+            </div>
+
+            <div class="form-group">
+                <h:outputLabel for="password" value="Password"/>
+                <h:inputSecret id="password"
+                               value="#{authBean.password}"
+                               required="true"
+                               requiredMessage="Password is required" />
+            </div>
+
+            <h:commandButton value="Login"
+                             action="#{authBean.login}"
+                             styleClass="login-btn" />
+
+            <div class="bottom-links">
+                New to Buzz Velocity?
+                <h:link outcome="register" value=" Register" />
+            </div>
+
+            <div class="errors">
+                <h:messages />
+            </div>
+
+        </h:form>
+    </div>
+
+</h:body>
+</html>
